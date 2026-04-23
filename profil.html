@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Profil Diandra</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://i.pinimg.com/736x/b5/be/99/b5be999182c0b41eabbd73c059c40950.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+            color: #1a1a1a; /* Teks lebih pekat */
+            overflow-x: hidden; 
+        }
+
+        header {
+            background-image: url('https://i.pinimg.com/1200x/7e/c2/ff/7ec2ffa639c6946aaf4597100e321a15.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white; 
+            text-align: center;
+            padding: 60px 20px; 
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 4em; 
+            letter-spacing: 1px;
+            font-weight: normal; 
+            color: #FFE5E7;
+        }
+
+        nav {
+            background-color: #BA0001; 
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 100;
+            border: 3px solid #000052; 
+        }
+
+        nav a {
+            color: #FFFFFF; 
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #FFE5E7;
+            text-decoration: underline;
+        }
+
+        .split-layout {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+            gap: 40px;
+        }
+
+        /* BAGIAN KIRI: FOTO PROFIL */
+        .profile-side {
+            flex: 1;
+            min-width: 300px;
+            max-width: 380px;
+            text-align: center;
+            position: sticky;
+            top: 30px; 
+        }
+
+        .profile-photo-frame {
+            display: inline-block;
+            width: 270px; 
+            height: 350px;
+            background-color: #BA0001; 
+            box-sizing: border-box;
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            outline: 4px solid rgba(0, 0, 82, 0.8); 
+            outline-offset: 4px;
+            margin-bottom: 25px;
+            overflow: hidden; 
+        }
+
+        .profile-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .social-icons a img {
+            width: 110px; 
+            height: 110px; 
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4); 
+            transition: all 0.3s ease;
+            background-color: #FFF;
+        }
+
+        .social-icons a:hover img {
+            transform: scale(1.1) translateY(-8px); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+        }
+
+        /* BAGIAN KANAN: KOTAK INFO */
+        .info-side {
+            flex: 2;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-card {
+            background-color: rgba(255, 255, 255, 0.6); /* Lebih bening */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #111; /* Teks konten lebih gelap/pekat */
+            padding: 20px 25px;
+            border-radius: 20px; /* Lebih tumpul */
+            text-align: left; 
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            /* Biru-biru border-left dihapus sesuai permintaan */
+        }
+
+        .info-card h3 { 
+            margin: 0; 
+            font-size: 1.3em; 
+            font-weight: bold; 
+            color: #000000; /* Judul lebih pekat */
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px); 
+            background-color: rgba(255, 255, 255, 0.8); 
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none; position: fixed; z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); 
+            justify-content: center; align-items: center;
+        }
+
+        .modal-box {
+            background-color: #FFFFFF; padding: 30px; border-radius: 25px;
+            width: 85%; max-width: 500px; text-align: center; position: relative;
+            border: 4px solid #BA0001; 
+            animation: popUp 0.3s ease-out;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            color: #000;
+        }
+
+        @keyframes popUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute; top: 15px; right: 20px;
+            font-size: 2em; color: #BA0001; cursor: pointer;
+        }
+
+        footer {
+            background-image: url('https://i.pinimg.com/1200x/7e/c2/ff/7ec2ffa639c6946aaf4597100e321a15.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 30px; 
+            margin-top: 60px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .hidden-content { display: none; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>𝓓𝓲𝓪𝓷𝓭𝓻𝓪 𝓐𝓲𝓼𝓱𝓪</h1>
+    <p>"In London everyone is different, and that means anyone can fit in."</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="split-layout">
+    <div class="profile-side">
+        <div class="profile-photo-frame">
+            <img src="https://i.pinimg.com/736x/15/5a/4c/155a4c95a6d9161212a8d26a32059ca7.jpg" alt="Foto Diandra">
+        </div>
+        
+        <div class="social-icons">
+            <a href="https://www.instagram.com/diandraishad/" target="_blank">
+                <img src="https://i.pinimg.com/736x/59/ce/38/59ce38f5e74486f8dab6ea752b72aed1.jpg" alt="IG">
+            </a>
+            
+            <a href="https://open.spotify.com/" target="_blank">
+                <img src="https://i.pinimg.com/736x/95/e8/97/95e897699995d73aef3547c76b522b08.jpg" alt="Musik">
+            </a>
+        </div>
+    </div>
+
+    <div class="info-side">
+        <div class="info-card">
+            <h3>Profil Singkat</h3>
+            <div class="hidden-content">Nama saya Diandra Aisha Dewi saya biasa dipanggil Diandra, saya bersekolah di SMPIT Al-Haraki kelas 9 Al-A'raf.</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Tentang Saya</h3>
+            <div class="hidden-content">Saya adalah pribadi yang ramah dan mudah bergaul. Saya juga suka mencoba makanan unik yang sedang trend.</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Minat dan Bakat</h3>
+            <div class="hidden-content">Saya tertarik pada psikologi dan kesehatan mental. Saya memiliki bakat adaptasi yang baik.</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Cita-cita & Harapan</h3>
+            <div class="hidden-content">Saya bercita-cita menjadi seorang psikolog agar dapat membantu banyak orang.</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Kesan & Pesan Kelas IX</h3>
+            <div class="hidden-content">Sangat senang karena teman-teman dan gurunya asik. Program IC sangat berkesan!</div>
+        </div>
+    </div>
+</div>
+
+<div id="myModal" class="modal-overlay">
+    <div class="modal-box">
+        <span class="close-btn">×</span>
+        <h2 id="modal-title">Judul</h2>
+        <p id="modal-text">Konten...</p>
+    </div>
+</div>
+
+<footer>
+    <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Siti Nurliana@2026</p>
+</footer>
+
+<script>
+    const infoCards = document.querySelectorAll('.info-card');
+    const modalOverlay = document.getElementById('myModal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const closeBtn = document.querySelector('.close-btn');
+
+    infoCards.forEach(card => {
+        card.addEventListener('click', function() {
+            modalTitle.innerText = this.querySelector('h3').innerText;
+            modalText.innerText = this.querySelector('.hidden-content').innerText;
+            modalOverlay.style.display = 'flex';
+        });
+    });
+
+    closeBtn.addEventListener('click', () => modalOverlay.style.display = 'none');
+    window.addEventListener('click', (e) => { 
+        if (e.target === modalOverlay) modalOverlay.style.display = 'none'; 
+    });
+</script>
+
+</body>
+</html>

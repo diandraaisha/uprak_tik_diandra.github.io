@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Video</title>
+    <style>
+        /* --- SETUP DASAR --- */
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 0; overflow-x: hidden;
+            background-image: url('https://i.pinimg.com/736x/b5/be/99/b5be999182c0b41eabbd73c059c40950.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: #333;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-image: url('https://i.pinimg.com/1200x/7e/c2/ff/7ec2ffa639c6946aaf4597100e321a15.jpg');
+            background-size: cover; background-position: center; color: white;
+            text-align: center; padding: 80px 20px; text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        }
+        header h1 { font-size: 3.5em; margin: 0; letter-spacing: 2px; }
+        header p { font-size: 1.1em; opacity: 0.9; margin-top: 10px; }
+
+        nav {
+            background-color: #BA0001; padding: 15px 0; text-align: center;
+            position: sticky; top: 0; z-index: 1000;
+            border-top: 4px solid #000052; border-bottom: 4px solid #000052;
+        }
+        nav a { color: white; margin: 0 20px; text-decoration: none; font-weight: bold; font-size: 1.1em; transition: 0.3s; }
+        nav a:hover { color: #ffcccc; }
+
+        /* --- LAYOUT UTAMA --- */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr; 
+            gap: 40px;
+            max-width: 1400px;
+            width: 95%;
+            margin: 50px auto;
+            padding: 0 20px;
+            align-items: start;
+        }
+
+        /* --- KOTAK DETAIL (SOLID PUTIH, TEKS KECIL) --- */
+        .details-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid #ddd;
+        }
+
+        .details-card h2 {
+            color: #BA0001;
+            border-left: 6px solid #000052;
+            padding-left: 15px;
+            margin-top: 30px;
+            font-size: 1.5em; 
+        }
+        .details-card h2:first-child { margin-top: 0; }
+
+        .details-card p {
+            line-height: 1.8;
+            font-size: 1.05em;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+
+        /* --- BAGIAN CAMERA FRAME --- */
+        .video-box { text-align: center; }
+        .video-box h2 { color: #000052; margin-bottom: 25px; text-shadow: 1px 1px 3px rgba(255,255,255,0.8); }
+
+        /* Body Kamera */
+        .camera-body {
+            background: linear-gradient(145deg, #2a2a2a, #111111);
+            padding: 25px 60px 25px 25px; 
+            border-radius: 15px;
+            box-shadow: inset 0px 0px 15px rgba(0,0,0,0.8), 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            border: 2px solid #333;
+        }
+
+        /* Tombol-tombol Kamera */
+        .cam-btn { position: absolute; background: #333; border-radius: 50%; box-shadow: inset 2px 2px 5px rgba(255,255,255,0.1), 2px 2px 5px rgba(0,0,0,0.8); }
+        .btn-1 { width: 15px; height: 15px; top: 30px; right: 20px; }
+        .btn-2 { width: 15px; height: 15px; top: 60px; right: 20px; }
+        .btn-dial { width: 30px; height: 30px; top: 100px; right: 12px; border-radius: 5px; background: #222; }
+
+        /* Layar LCD Kamera */
+        .video-wrapper {
+            position: relative; 
+            width: 100%; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            background: #000;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8); 
+            border: 2px solid #000;
+        }
+
+        /* Overlay UI Digital Camera */
+        .camera-ui {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; 
+            z-index: 10;
+            font-family: 'Courier New', Courier, monospace; 
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.9);
+            font-size: 0.9em;
+            font-weight: bold;
+            padding: 10px 15px;
+        }
+
+        /* Posisi Teks UI */
+        .ui-top-left { position: absolute; top: 15px; left: 15px; display: flex; align-items: center; gap: 8px; color: #ff3b30; }
+        .ui-top-right { position: absolute; top: 15px; right: 15px; }
+        .ui-bottom-left { position: absolute; bottom: 15px; left: 15px; }
+        .ui-bottom-right { position: absolute; bottom: 15px; right: 15px; }
+        
+        /* Fokus Frame di Tengah */
+        .ui-focus {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40%; height: 40%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-left: none; border-right: none;
+        }
+        .ui-focus::before, .ui-focus::after {
+            content: ''; position: absolute; top: 0; bottom: 0; width: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: none; border-bottom: none;
+        }
+        .ui-focus::before { left: 0; }
+        .ui-focus::after { right: 0; }
+
+        /* Animasi Lampu REC */
+        .rec-dot {
+            width: 10px; height: 10px; background-color: #ff3b30;
+            border-radius: 50%; display: inline-block;
+            box-shadow: 0 0 8px #ff3b30;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.2; } 100% { opacity: 1; } }
+
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-image: url('https://i.pinimg.com/1200x/7e/c2/ff/7ec2ffa639c6946aaf4597100e321a15.jpg');
+            background-size: cover; background-position: center; text-align: center; padding: 40px;
+            margin-top: 80px; border-top: 6px solid #000052; color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        @media (max-width: 1100px) {
+            .main-container { grid-template-columns: 1fr; }
+            .video-box { order: -1; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>𝓓𝓲𝓪𝓷𝓭𝓻𝓪 𝓐𝓲𝓼𝓱𝓪</h1>
+    <p>"In London everyone is different, and that means anyone can fit in."</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="main-container">
+    
+    <div class="details-card">
+        <h2>Topik Argumentasi</h2>
+        <p>Topik utama yang diangkat dalam karya ini adalah "Mengasah Kreativitas Di Era Digital: Peran Internship Curriculum Dalam Pembelajaran Animasi". Melalui argumen ini, saya menyoroti bagaimana sinergi antara kurikulum sekolah dan pengalaman dunia kerja sangat krusial dalam membentuk talenta muda di bidang kreatif.</p>
+
+        <h2>Video Argumentasi</h2>
+        <p>Video yang ditampilkan merupakan sebuah presentasi lisan yang mengupas tuntas urgensi kurikulum berbasis magang. Di dalamnya, dipaparkan bagaimana praktik langsung di industri membantu siswa tidak hanya mahir secara teknis menggunakan perangkat lunak animasi, tetapi juga memahami etika profesional.</p>
+
+        <h2>Alasan Memilih Topik</h2>
+        <p>Pemilihan topik ini didasari oleh perkembangan pesat industri digital yang menuntut kompetensi tinggi. Saya percaya bahwa teori di dalam kelas saja tidak cukup; diperlukan integrasi dengan kurikulum magang agar siswa memiliki wawasan luas dan kemampuan adaptasi yang kuat sebelum terjun ke dunia karir.</p>
+
+        <h2>Pesan & Harapan</h2>
+        <p>Besar harapan saya agar gagasan yang disampaikan melalui video ini dapat membuka perspektif baru mengenai sistem pendidikan kreatif. Semoga kedepannya, kolaborasi antara institusi pendidikan dan industri semakin erat demi memberikan ruang eksplorasi bagi potensi terbaik siswa.</p>
+    </div>
+
+    <div class="video-box">
+        <h2>Video Karya Saya</h2>
+        
+        <div class="camera-body">
+            <div class="cam-btn btn-1"></div>
+            <div class="cam-btn btn-2"></div>
+            <div class="cam-btn btn-dial"></div>
+
+            <div class="video-wrapper">
+                
+                <div class="camera-ui">
+                    <div class="ui-top-left"><span class="rec-dot"></span> REC</div>
+                    <div class="ui-top-right">🔋 100% | 4K</div>
+                    <div class="ui-focus"></div>
+                    <div class="ui-bottom-left">ISO 400 &nbsp; F2.8 &nbsp; 1/60</div>
+                    <div class="ui-bottom-right">00:03:45</div>
+                </div>
+
+                <iframe 
+                    src="https://www.youtube.com/embed/VIDEO_ID" 
+                    frameborder="0" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Siti Nurliana @ 2026</p>
+</footer>
+
+</body>
+</html>

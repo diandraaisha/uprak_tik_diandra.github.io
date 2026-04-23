@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Portofolio | My Project</title>
+    <style>
+        /* Dasar & Background Utama */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://i.pinimg.com/736x/b5/be/99/b5be999182c0b41eabbd73c059c40950.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            margin: 0;
+            color: #333;
+        }
+
+        /* --- HEADER MANTAP & GEDE --- */
+        header {
+            background-image: url('https://i.pinimg.com/1200x/7e/c2/ff/7ec2ffa639c6946aaf4597100e321a15.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px; /* Diperlebar lagi biar lega */
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        }
+
+        /* --- FONT NAMA GEDE & JELAS --- */
+        header h1 {
+            font-size: 3.5em; /* Ukuran pas, gede tapi cakep */
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* Navbar Merah dengan Outline Navy */
+        nav {
+            background-color: #BA0001; 
+            padding: 5px 0;
+            text-align: center;
+            border: 3px solid #000052; 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .container h2 {
+            color: #000052;
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        /* GRID PROJECT */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            border-color: #BA0001;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #000052;
+        }
+
+        .project-card a {
+            display: block;
+            padding: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #000052;
+            background-color: #ffffff;
+            transition: 0.3s;
+        }
+
+        .project-card a:hover {
+            background-color: #BA0001;
+            color: white;
+            text-decoration: underline;
+        }
+
+        footer {
+            background-image: url('https://i.pinimg.com/1200x/7e/c2/ff/7ec2ffa639c6946aaf4597100e321a15.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            border-top: 5px solid #BA0001;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        @media (max-width: 900px) {
+            header h1 { font-size: 2.5em; }
+            header { padding: 60px 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>𝓓𝓲𝓪𝓷𝓭𝓻𝓪 𝓐𝓲𝓼𝓱𝓪</h1>
+    <p>"In London everyone is different, and that means anyone can fit in."</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="container">
+    <h2>My Project</h2>
+    <div class="project-grid">
+        <div class="project-card">
+            <img src="https://i.pinimg.com/1200x/6f/3d/45/6f3d4563586b79a1222c988801940726.jpg" alt="Video Argumentasi">
+            <a href="video.html">Video Argumentasi</a>
+        </div>
+
+        <div class="project-card">
+            <img src="https://i.pinimg.com/736x/17/50/0f/17500ffd24551a7ad131602ce568c98e.jpg" alt="Website Portofolio">
+            <a href="index.html">Website Portofolio</a>
+        </div>
+
+        <div class="project-card">
+            <img src="https://i.pinimg.com/1200x/84/b1/78/84b178c3a57405906f9e4f92271d0b9a.jpg" alt="Game Edukasi">
+            <a href="https://scratch.mit.edu/projects/1051199865" target="_blank">Game Edukasi</a>
+        </div>
+
+        <div class="project-card">
+            <img src="https://i.pinimg.com/1200x/90/5e/0e/905e0ea9022424b8eea29d06e22dd979.jpg" alt="Proyek Lainnya">
+            <a href="#">Proyek Lainnya</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Siti Nurliana @ 2026</p>
+</footer>
+
+</body>
+</html>
